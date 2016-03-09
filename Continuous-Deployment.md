@@ -54,7 +54,9 @@ service:
 
 Here you'll find all those needed environment variables, as well as the linkage to the database.
 
-Whenever we’re certain that a service reached a good quality level, it will be published (by a click on a button) to our beta environment. Same process as before.
+Whenever we’re certain that a service reached a good quality level, it will be published (by a click on a button) to our beta environment. Same process as before. Just have a look at the next picture to get an impression:
+
+![Deployment Environments](https://raw.githubusercontent.com/slidewiki/slidewiki.github.io/master/assets/images/Deployment%20Environments.png)
 
 ### Do we got an infrastructure picture?###
 
