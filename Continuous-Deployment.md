@@ -67,3 +67,10 @@ Because it's sandboxing applications AND we can exchange the deployment server i
 2. Start the Nginx Reverse-Proxy and Mongodb containers
 3. Exchange the deployment URL inside Snap-CI (keep an eye on authentification)
 4. Grab a cold beer. Your done!
+
+## Future Plans ##
+
+* Automatic deployment to three environments: experimental, beta, stable 
+  * deployment to beta and stable have to be manually triggered
+* Convert deployment method to docker daemon over network (currently done by ssh)
+  * no ssh access needed at all
