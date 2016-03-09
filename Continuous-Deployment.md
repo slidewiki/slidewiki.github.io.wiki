@@ -12,7 +12,7 @@ How WE started this image (it's running statically):
 docker run -d --restart="always" -p 80:80 -v /var/run/docker.sock:/tmp/docker.sock:ro jwilder/nginx-proxy
 ```
 
-Did you noticed that we havn't touched the Nginx configuration a single time? That's really great and makes things very simple.
+Did you notice that we havn't touched the Nginx configuration a single time? That's really great and makes things very simple.
 #### MongoDB ####
 We're using MongoDB as our main database, that is also containerized by this [image](https://hub.docker.com/_/mongo/).
 
@@ -20,7 +20,7 @@ How WE started this image (it's running statically):
 ```
 docker run -d --restart="always" --name mongodb mongo
 ```
-Do you noticed that we havn't bound any ports to the container? That's intended!
+Did you notice that we haven't bound any ports to the container? That's intended!
 
 #### Our Services ####
 We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server. This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
