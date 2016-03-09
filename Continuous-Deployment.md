@@ -61,7 +61,7 @@ Of Course we have one:
 ![Deployment structure](https://raw.githubusercontent.com/slidewiki/slidewiki.github.io/master/assets/images/Deployment.png)
 
 ### Why all this docker overhead? ###
-Because it's sandboxing applications AND we can exchange the deployment server in less then 30 minuits. To do this:
+Because it's sandboxing applications AND we can exchange the deployment server in less then 30 minutes. To do this:
 
 1. Install Docker and docker-compose to the new server
 2. Start the Nginx Reverse-Proxy and Mongodb containers
