@@ -53,3 +53,9 @@ service:
 ```
 
 Here you'll find all those needed environment variables, as well as the linkage to the database.
+
+### Do we got an infrastructure picture?###
+
+Of Course we have one:
+
+![Deployment structure](https://raw.githubusercontent.com/slidewiki/slidewiki.github.io/master/assets/images/Deployment.png)
