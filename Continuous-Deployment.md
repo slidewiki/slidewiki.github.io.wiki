@@ -78,3 +78,6 @@ Because it's sandboxing applications AND we can exchange the deployment server i
   * deployment to beta and stable have to be manually triggered
 * Convert deployment method to docker daemon over network (currently done by ssh)
   * no ssh access needed at all
+* Enable HTTPS with subdomain certificates or one certificate
+  * Let's encrypt is suitable for multiple certificates
+  * automatic certificate creation while deploying
