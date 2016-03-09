@@ -1,4 +1,4 @@
-Continuous Deployment (CD) is handled through [Snap-CI](https://orca.snap-ci.com/). Whenever a developer pushes changes to one of the registered [Github repos]()https://github.com/slidewiki, Continuous Integration (CI) and CD is triggerd. Given that CI ends without errors, deployment to the experimental environment will run.
+Our deployment process is fully automated in three stages through [Snap-CI](https://orca.snap-ci.com/). Whenever a developer pushes changes to one of the registered [Github repos]()https://github.com/slidewiki, [Continuous Integration](https://github.com/slidewiki/slidewiki.github.io/wiki/Continuous-Integration) (CI) and CD is triggerd. Given that CI ends without errors, deployment to the experimental environment will run.
 
 ### What’s running on the experimental server: ###
 
@@ -23,7 +23,7 @@ docker run -d --restart="always" --name mongodb mongo
 Do you noticed that we havn't bound any ports to the container? That's intended!
 
 #### Our Services ####
-We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server. This script pulls the new image, stops the currently running container and starts the container based on the new image.
+We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server. This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
 
 The script looks like this:
 ```
@@ -53,6 +53,8 @@ service:
 ```
 
 Here you'll find all those needed environment variables, as well as the linkage to the database.
+
+Whenever we’re certain that a service reached a good quality level, it will be published (by a click on a button) to our beta environment. Same process as before.
 
 ### Do we got an infrastructure picture?###
 
