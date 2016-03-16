@@ -23,7 +23,7 @@ docker run -d --restart="always" --name mongodb mongo
 Did you notice that we haven't bound any ports to the container? That's intended!
 
 #### Our Services ####
-We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server. This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
+We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server (trough docker network daemon ([setup](https://docs.docker.com/engine/security/https/))). This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
 
 The script looks like this:
 ```
@@ -76,8 +76,6 @@ Because it's sandboxing applications AND we can exchange the deployment server i
 
 * Automatic deployment to three environments: experimental, beta, stable 
   * deployment to beta and stable have to be manually triggered
-* Convert deployment method to docker daemon over network (currently done by ssh)
-  * no ssh access needed at all
 * Enable HTTPS with subdomain certificates or one certificate
   * Let's encrypt is suitable for multiple certificates
   * automatic certificate creation while deploying
