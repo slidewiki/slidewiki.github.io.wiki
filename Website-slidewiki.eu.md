@@ -1,4 +1,4 @@
-The website **slidewiki.eu** is hosted at the InfAI in Leipzig, Germany. It consists of several docker images, that will be described below. Since we're using Docker and Docker-Compose, these are the current compose-files:
+The website **slidewiki.eu** is hosted at the InfAI in Leipzig, Germany. It consists of several [Docker](https://www.docker.com/) images, that will be described below. Since we're using [Docker](https://www.docker.com/) and [Docker-Compose](https://docs.docker.com/compose/), these are the current compose-files:
 
 ```
 nginx: # Reverse-Proxy webserver that also handles encryption
@@ -55,7 +55,7 @@ db: # This is the actual Database, that stores everything
     - MYSQL_ROOT_PASSWORD=********
 ```
 
-Basically, we use an automated nginx container that has a companion container that handles the whole certificate lifecycle. The wordpress container itself has 3 important environment variables declared. VIRTUAL_HOST is used by the nginx container, to automate nginx configuration creation. LETSENCRYPT_* is used by the companion container to declare who is responsible for certificates and which url shall be secured by HTTPS. When the wordpress container is started without the LETSENCRYPT_* variables, it would default to http instead of https.
+Basically, we use an automated [nginx container](https://hub.docker.com/r/jwilder/nginx-proxy/) that has a [companion container](https://hub.docker.com/r/jrcs/letsencrypt-nginx-proxy-companion/) that handles the whole certificate lifecycle. The [wordpress container](https://hub.docker.com/_/wordpress/) itself has 3 important environment variables declared. VIRTUAL_HOST is used by the nginx container, to automate nginx configuration creation. LETSENCRYPT_* is used by the companion container to declare who is responsible for certificates and which url shall be secured by HTTPS. When the wordpress container is started without the LETSENCRYPT_* variables, it would default to http instead of https.
 In the end, we never ever need to touch the nginx configuration manually or handle TLS certificate creation and lifecylce by ourself. Everything is done automatically.
 
-In order to use hectane as an smtp server, the hectane plugin has to be installed in wordpress.
+In order to use [hectane](https://hub.docker.com/r/hectane/hectane/) as an smtp server, the hectane plugin has to be installed in wordpress.
