@@ -1,7 +1,7 @@
 The website **slidewiki.eu** is hosted at the InfAI in Leipzig, Germany. It consists of several docker images, that will be described below. Since we're using Docker and Docker-Compose, these are the current compose-files:
 
 ```
-nginx: # Reverse-Proxy webserver that also handls encyrption
+nginx: # Reverse-Proxy webserver that also handles encryption
   image: jwilder/nginx-proxy
   restart: always
   ports:
@@ -36,7 +36,7 @@ wordpress: # This is the actual wordpress container
   expose:
     - "80"
 
-mail: # This is an smtp server, that handls mail delivery
+mail: # This is an smtp server, that handles mail delivery
   image: hectane/hectane
   restart: always
   volumes:
@@ -51,7 +51,11 @@ db: # This is the actual Database, that stores everything
   restart: always
   volumes:
     -  ./Database:/var/lib/mysql:rw
-#    - ./SQL\ Dumps:/docker-entrypoint-initdb.d:r
   environment:
     - MYSQL_ROOT_PASSWORD=********
 ```
+
+Basically, we use an automated nginx container that has a companion container that handles the whole certificate lifecycle. The wordpress container itself has 3 important environment variables declared. VIRTUAL_HOST is used by the nginx container, to automate nginx configuration creation. LETSENCRYPT_* is used by the companion container to declare who is responsible for certificates and which url shall be secured by HTTPS. When the wordpress container is started without the LETSENCRYPT_* variables, it would default to http instead of https.
+In the end, we never ever need to touch the nginx configuration manually or handle TLS certificate creation and lifecylce by ourself. Everything is done automatically.
+
+In order to use hectane as an smtp server, the hectane plugin has to be installed in wordpress.
