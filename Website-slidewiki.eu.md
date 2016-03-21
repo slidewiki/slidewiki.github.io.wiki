@@ -32,19 +32,8 @@ wordpress: # This is the actual wordpress container
     - LETSENCRYPT_EMAIL=meissner@informatik.uni-leipzig.de # used by letsencrypt
   links:
     - db:mysql
-    - mail:mail
   expose:
     - "80"
-
-mail: # This is an smtp server, that handles mail delivery
-  image: hectane/hectane
-  restart: always
-  volumes:
-    - ./hectane:/data
-  environment:
-    - USERNAME=********
-    - PASSWORD=********
-    - DISABLE_SSL_VERIFICATION=1
 
 db: # This is the actual Database, that stores everything
   image: mariadb:10
@@ -58,4 +47,4 @@ db: # This is the actual Database, that stores everything
 Basically, we use an automated [nginx container](https://hub.docker.com/r/jwilder/nginx-proxy/) that has a [companion container](https://hub.docker.com/r/jrcs/letsencrypt-nginx-proxy-companion/) that handles the whole certificate lifecycle. The [wordpress container](https://hub.docker.com/_/wordpress/) itself has 3 important environment variables declared. **VIRTUAL_HOST** is used by the nginx container, to automate nginx configuration creation. **LETSENCRYPT_** is used by the companion container to declare who is responsible for certificates and which url shall be secured by HTTPS. When the wordpress container is started without the **LETSENCRYPT_** variables, it would default to http instead of https.
 In the end, we never ever need to touch the nginx configuration manually or handle TLS certificate creation and lifecylce by ourself. Everything is done automatically.
 
-In order to use [hectane](https://hub.docker.com/r/hectane/hectane/) as an smtp server, the hectane plugin has to be installed in wordpress.
+In order to send e-mails (not possible by default) you have to install one of the available smtp plugins and point it to any smtp server OR use the docker image [hectane](https://hub.docker.com/r/hectane/hectane/) along with it's wordpress plugin.
