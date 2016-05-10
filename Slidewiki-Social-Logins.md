@@ -8,6 +8,9 @@ As part of the frontend service, a site will exist on which you can choose your 
 
 Regardless of the login provider you chose, the user-management service will obtain an identity string from the OAuth provider and start looking for an existing user inside slidewikis user database. Hence no user has been found, a new user will be created, containing the OAuth tokens from the login provider. The new user will be enriched with some general information (name, e-mail, ...) that are gathered from the login provider and than stored inside slidewikis user database. As a next step, a slidewiki OAuth token will be generated and issued to the browser of the user, so the browser can issue requests to our API gateway that is secured by OAuth (so we'll become a OAuth provider). In case that a user with the specific identity string already exists, user creation will be skipped.
 
+![Social Login Workflow](https://raw.githubusercontent.com/slidewiki/slidewiki.github.io/master/assets/images/Social%20Logins.png)
+
+
 ### Needed information
 
 What information will be saved to the user database:
