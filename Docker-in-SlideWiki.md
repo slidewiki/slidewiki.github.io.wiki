@@ -4,7 +4,7 @@ In case you're experiencing that this guide isn't enough to work properly, pleas
 
 ### Let's keep it easy and use docker-compose
 
-[Docker-Compose](https://docs.docker.com/compose/overview/) is an orchestration tool that uses a config file to manage several docker-containers (like start, stop, scale, ...). Use the docker-compose yaml file provided in the Google Drive Developers Corner folder with the following commands: 
+[Docker-Compose](https://docs.docker.com/compose/overview/) is an orchestration tool that uses a config file to manage several docker-containers (like start, stop, scale, ...). Use the docker-compose yaml file provided in the Google Drive Developers Corner folder (location will change in the future) with the following commands: 
 
 ```
 # Bring the whole system up (platform.localhost)
