@@ -68,7 +68,7 @@ docker ps [-a]
 docker stop
 # Remove a container
 docker rm
-# Remoe a image
+# Remove an image
 docker rmi
 ```
 
