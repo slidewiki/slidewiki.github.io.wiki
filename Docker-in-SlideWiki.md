@@ -28,6 +28,8 @@ docker run -d --name mongodb mongo
 docker run -d -p 80:80 -p 443:443 -v /var/run/docker.sock:/tmp/docker.sock:ro jwilder/nginx-proxy
 ```
 
+In case you want to configure these containers for more elaborated use cases, head over the the [mongodb](https://hub.docker.com/_/mongo/) and [nginx-proxy](https://hub.docker.com/r/jwilder/nginx-proxy/) documentation pages.
+
 As soon as these containers are up, you can start your desired service. All of our images need some environment variables, that are listed beneath.
 
 * For any microservice:
