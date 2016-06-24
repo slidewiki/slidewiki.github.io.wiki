@@ -1,5 +1,7 @@
 We are using docker as our main packaging mechanism and to run SlideWiki as an application. This Guide will lead you on your way to a SlideWiki Docker expert.
 
+In case you're experiencing that this guide isn't enough to work properly, please do a proper tutorial on docker and docker-compose in order to work like an expert with these tools.
+
 ### Let's keep it easy and use docker-compose
 
 [Docker-Compose](https://docs.docker.com/compose/overview/) is an orchestration tool that uses a config file to manage several docker-containers (like start, stop, scale, ...). Use the docker-compose yaml file provided in the Google Drive Developers Corner folder with the following commands: 
@@ -15,5 +17,38 @@ docker-compose -f ./docker-compose-slidewiki-all.yml stop
 docker-compose -f ./docker-compose-slidewiki-all.yml rm
 ```
 
-You can also control specific containers with docker-compose by mentioning their names as the last arguments. If you want to use docker-compose in more complex scenarios, have a look at the [documentation page](https://docs.docker.com/compose/overview/).
+You can also control specific containers with docker-compose by mentioning their names as the last arguments. If you want to use your own images instead of images from dockerhub, you have to exchange the `image: slidewiki/xyz` with `build: /path/to/your/dockerfile`. If you want to use docker-compose in more complex scenarios, have a look at the [documentation page](https://docs.docker.com/compose/overview/).
+
+### Work with specific containers
+
+You can work with just a few containers by using raw docker commands instead of docker-compose. To run a service, you need at least two containers running - a MongoDB and an NGinx Reverse-Proxy. You can start these by:
+
+```
+docker run -d --name mongodb mongo
+docker run -d -p 80:80 -p 443:443 -v /var/run/docker.sock:/tmp/docker.sock:ro jwilder/nginx-proxy
+```
+
+As soon as these containers are up, you can start your desired service. All of our images need some environment variables, that are listed beneath.
+
+* For any microservice:
+ * APPLICATION_PORT - port the application is running at. Default: 3000 --> Always (!) use port 80 if behind the NGinx
+ * DATABASE_PORT - port of the Database. Default: 
+ * VIRTUAL_HOST - needed by NGinx to do the routing
+* Slidewiki/platform specific
+ * PORT instead of APPLICATION_PORT - same as above
+
+```
+docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=deckservice.localhost --link mongodb slidewiki/deckservice
+
+and for the platform
+
+docker run -d -e PORT=80 -e VIRTUAL_HOST=platform.localhost --link mongodb slidewiki/platform
+```
+
+If you want to run your local images instead of the images from dockerhub, first build your image and then use the image name in the `docker run` command.
+
+```
+docker build -t fancy_name /path/to/dockerfile
+docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=fancyname.localhost --link mongodb fancy/name
+```
 
