@@ -42,8 +42,10 @@ docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=deck
 
 and for the platform
 
-docker run -d -e PORT=80 -e VIRTUAL_HOST=platform.localhost --link mongodb slidewiki/platform
+docker run -d -e PORT=80 -e VIRTUAL_HOST=platform.localhost slidewiki/platform
 ```
+
+Remember to change the service URLs inside the platform to match your local machine!
 
 If you want to run your local images instead of the images from dockerhub, first build your image and then use the image name in the `docker run` command.
 
@@ -52,3 +54,20 @@ docker build -t fancy_name /path/to/dockerfile
 docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=fancyname.localhost --link mongodb fancy/name
 ```
 
+Some commonly used docker commands:
+```
+# Build an image
+docker build
+# Start an image as a container
+docker start
+# Show running/stopped containers
+docker ps [-a]
+# Stop a container
+docker stop
+# Remove a container
+docker rm
+# Remoe a image
+docker rmi
+```
+
+In case these commands aren't enough for your purposes, head over to the [docker documentation](https://docs.docker.com/engine/understanding-docker/).
