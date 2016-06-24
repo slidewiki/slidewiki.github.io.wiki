@@ -17,7 +17,7 @@ docker-compose -f ./docker-compose-slidewiki-all.yml stop
 docker-compose -f ./docker-compose-slidewiki-all.yml rm
 ```
 
-You can also control specific containers with docker-compose by mentioning their names as the last arguments. If you want to use your own images instead of images from dockerhub, you have to exchange the `image: slidewiki/xyz` with `build: /path/to/your/dockerfile`. If you want to use docker-compose in more complex scenarios, have a look at the [documentation page](https://docs.docker.com/compose/overview/).
+You can also control specific containers with docker-compose by mentioning their names as the last arguments. If you want to use your own images instead of images from dockerhub, you have to exchange the `image: slidewiki/xyz` with `build: /path/to/your/dockerfile` inside the yaml file. If you want to use docker-compose in more complex scenarios, have a look at the [documentation page](https://docs.docker.com/compose/overview/).
 
 ### Work with specific containers
 
