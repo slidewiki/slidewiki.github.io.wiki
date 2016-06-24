@@ -56,7 +56,7 @@ docker build -t fancy_name /path/to/dockerfile
 docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=fancyname.localhost --link mongodb fancy/name
 ```
 
-Some commonly used docker commands:
+Some commonly used docker commands (see docker help on the commandline for proper usage):
 ```
 # Build an image
 docker build
