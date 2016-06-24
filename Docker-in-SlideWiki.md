@@ -1,4 +1,4 @@
-We are using docker as our main packaging mechanism and to run SlideWiki as an application. This Guide will lead you on your way to a SlideWiki Docker expert.
+We are using docker as our main packaging mechanism and to run SlideWiki as an application. This guide will lead you on your way to a SlideWiki Docker expert.
 
 In case you're experiencing that this guide isn't enough to work properly, please do a proper tutorial on docker and docker-compose in order to work like an expert with these tools.
 
