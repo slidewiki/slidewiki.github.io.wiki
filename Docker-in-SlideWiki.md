@@ -11,6 +11,8 @@ In case you're experiencing that this guide isn't enough to work properly, pleas
 docker-compose -f ./docker-compose-slidewiki-all.yml up -d
 # Status of the system
 docker-compose -f ./docker-compose-slidewiki-all.yml ps
+# Logs of the system
+docker-compose -f ./docker-compose-slidewiki-all.yml logs
 # Stop the whole system
 docker-compose -f ./docker-compose-slidewiki-all.yml stop
 # Remove all stopped containers
