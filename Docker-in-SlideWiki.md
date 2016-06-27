@@ -23,7 +23,7 @@ You can also control specific containers with docker-compose by mentioning their
 
 ### Work with specific containers
 
-You can work with just a few containers by using raw docker commands instead of docker-compose. To run a service, you need at least two containers running - a MongoDB and an NGinx Reverse-Proxy. You can start these by:
+You can work with just a few containers by using raw docker commands instead of docker-compose. To run a service, you need either two containers running - a MongoDB and an NGinx Reverse-Proxy - or a public port mapping of your container and a MongoDB. For the **first alternative**:
 
 ```
 docker run -d --name mongodb mongo
@@ -49,6 +49,13 @@ and for the platform
 docker run -d -e PORT=80 -e VIRTUAL_HOST=platform.localhost slidewiki/platform
 ```
 
+For the **second alternative** (with port mapping), first start the MongoDB container (as described above) and then:
+```
+docker run -d -e DATABASE_PORT=27017 -p 80:3000 --link mongodb slidewiki/deckservice
+```
+
+to start your desired application on port 80 of your host system. The application inside the container starts by default on port 3000.
+
 Remember to change the service URLs inside the platform to match your local machine!
 
 If you want to run your local images instead of the images from dockerhub, first build your image and then use the image name in the `docker run` command.
@@ -58,7 +65,7 @@ docker build -t fancy_name /path/to/dockerfile
 docker run -d -e DATABASE_PORT=27017 -e APPLICATION_PORT=80 -e VIRTUAL_HOST=fancyname.localhost --link mongodb fancy/name
 ```
 
-Some commonly used docker commands (see docker help on the commandline for proper usage):
+Some commonly used docker commands (see docker help on the command-line for proper usage):
 ```
 # Build an image
 docker build
@@ -74,4 +81,4 @@ docker rm
 docker rmi
 ```
 
-In case these commands aren't enough for your purposes, head over to the [docker documentation](https://docs.docker.com/engine/understanding-docker/).
+In case these commands aren't enough for your purposes, head over to the [docker documentation](https://docs.docker.com/engine/understanding-docker/) or search for a proper tutorial on google.
