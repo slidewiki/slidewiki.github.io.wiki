@@ -1,4 +1,4 @@
-Our deployment process is fully automated in three stages through [Snap-CI](https://orca.snap-ci.com/). Whenever a developer pushes changes to one of the registered [Github repos]()https://github.com/slidewiki, [Continuous Integration](https://github.com/slidewiki/slidewiki.github.io/wiki/Continuous-Integration) (CI) and CD is triggerd. Given that CI ends without errors, deployment to the experimental environment will run.
+Our deployment process is fully automated in three stages through [Travis](https://travis-ci.org/). Whenever a developer pushes changes to one of the registered [Github repos](https://github.com/slidewiki), [Continuous Integration](https://github.com/slidewiki/slidewiki.github.io/wiki/Continuous-Integration) (CI) and CD are triggerd. Given that CI ends without errors, deployment to the experimental environment will be started.
 
 ### What’s running on the experimental server: ###
 
@@ -23,7 +23,7 @@ docker run -d --restart="always" --name mongodb mongo
 Did you notice that we haven't bound any ports to the container? That's intended!
 
 #### Our Services ####
-We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Snap-CI. Snap-CI is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server (trough docker network daemon ([setup](https://docs.docker.com/engine/security/https/))). This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
+We will run a lot of different services, for example the [slidewiki-platform](https://github.com/slidewiki/slidewiki-platform) and the [deck-service](https://github.com/slidewiki/deck-service). CD is, like I said earlier, handled through Travis. Travis is basically building a docker image and subsequently pushing this image to our [DockerHub organization](https://hub.docker.com/search/?isAutomated=0&isOfficial=0&page=1&pullCount=0&q=slidewiki&starCount=0). In the next stage, a bash script runs on our target server (trough docker network daemon ([setup](https://docs.docker.com/engine/security/https/))). This script pulls the new image, stops the currently running container and starts the container based on the new image - so remember to build them stateless!. 
 
 The script looks like this:
 ```
@@ -36,25 +36,10 @@ docker-compose up -d # start a new container based on the pulled image
 docker rmi $(docker images | grep "<none>" | awk "{print \$3}") # remove all unnecessary images
 ```
 
-We're using docker-compose here, because it allows us to specify the container configuration in a file like [this](https://github.com/slidewiki/deck-service/blob/master/docker-compose.yml) that looks like:
+We're using docker-compose here, because it allows us to specify the container configuration in files like [these](https://github.com/slidewiki/slidewiki-deployment/tree/master/docker-compose).
+Here you'll find all those needed environment variables, as well as the linkage to the database and other containers we need.
 
-```
-service:
-  image: slidewiki/deckservice
-  restart: always
-  expose:
-    - "80"
-  external_links:
-    - mongodb
-  environment:
-    - APPLICATION_PORT=80
-    - DATABASE_PORT=27017
-    - VIRTUAL_HOST=deckservice.185.101.156.130.xip.io
-```
-
-Here you'll find all those needed environment variables, as well as the linkage to the database.
-
-Whenever we’re certain that a service reached a good quality level, it will be published (by a click on a button) to our beta environment. Same process as before. Just have a look at the next picture to get an impression:
+Whenever we’re certain that a service reached a good quality level, it will be published (by pushing slidewiki-platform to a specific branch) to our beta environment. Same process as before. Just have a look at the next picture to get an impression:
 
 ![Deployment Environments](https://raw.githubusercontent.com/slidewiki/slidewiki.github.io/master/assets/images/Deployment%20Environments.png)
 
