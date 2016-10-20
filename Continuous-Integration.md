@@ -1,4 +1,4 @@
-It’s always a good idea to run tests (unit/integration) on your local machine. Nevertheless, we want to make sure that the software that resides inside the our repos works (aka you can start it without errors). To satisfy this promise, we’re using Continuous Integration (CI). Whenever a developer pushes to a Github repo, CI is triggered. We're using [Snap-CI](https://orca.snap-ci.com/) as a CI Provider.
+It’s always a good idea to run tests (unit/integration) on your local machine. Nevertheless, we want to make sure that the software that resides inside the our repos works (aka you can start it without errors). To satisfy this promise, we’re using Continuous Integration (CI). Whenever a developer pushes to a Github repo, CI is triggered. We're using [Travis](https://travis-ci.org/) as a CI Provider.
 
 CI will start from an empty project, install all the dependencies, run checks (like linting the code), run unit and integration tests, calculate a code coverage and upload it to a third party WebApp - [Coveralls](https://coveralls.io/), as well as much more. Whenever there’s a failure, you will be notified in one of our slack channels.
 
